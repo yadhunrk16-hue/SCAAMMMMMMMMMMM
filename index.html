@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Malavika ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg, #ff4d6d, #ff758f, #ffb3c6, #ff4d6d);
+    background-size: 400% 400%;
+    animation: bg 12s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+}
+
+@keyframes bg {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    width: 92%;
+    max-width: 420px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(14px);
+    padding: 25px;
+    border-radius: 26px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255,80,120,0.6);
+}
+
+/* Slider */
+.slider {
+    overflow: hidden;
+    border-radius: 18px;
+    margin-bottom: 15px;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.4s ease;
+}
+
+.slide {
+    min-width: 100%;
+}
+
+.slide img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.dots {
+    display: flex;
+    justify-content: center;
+    margin: 6px 0 12px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    margin: 4px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+}
+
+.dot.active {
+    background: white;
+}
+
+h1 { font-size: 2.2rem; }
+p { font-size: 1.05rem; line-height: 1.7; }
+
+button {
+    padding: 14px 34px;
+    font-size: 18px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yesBtn {
+    background: linear-gradient(135deg, #ff1e56, #ff4d6d);
+    color: white;
+}
+
+#noBtn {
+    background: white;
+    color: #ff1e56;
+    position: absolute;
+}
+
+.signature {
+    margin-top: 18px;
+    font-style: italic;
+    font-size: 0.95rem;
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    font-size: 24px;
+    animation: fall 3.5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+
+    <!-- PHOTO MEMORIES -->
+    <div class="slider" id="slider">
+        <div class="slides">
+            <div class="slide"><img src="photo1.jpg"></div>
+            <div class="slide"><img src="photo2.jpg"></div>
+        </div>
+    </div>
+
+    <div class="dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+    </div>
+
+    <h1>Malavika ❤️</h1>
+    <p>Every memory with you is my forever ✨</p>
+    <h2>Will you be my Valentine? 💌</h2>
+
+    <button id="yesBtn" onclick="yesClicked()">YES 😍</button>
+    <button id="noBtn" onclick="moveNo()" ontouchstart="moveNo()">NO 🙈</button>
+</div>
+
+<audio id="music" src="song.mp3"></audio>
+
+<script>
+/* Slider swipe */
+let index = 0;
+const slides = document.querySelector(".slides");
+const dots = document.querySelectorAll(".dot");
+let startX = 0;
+
+const slider = document.getElementById("slider");
+
+slider.addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+});
+
+slider.addEventListener("touchend", e => {
+    let endX = e.changedTouches[0].clientX;
+    if (startX - endX > 50) index = Math.min(index + 1, 1);
+    if (endX - startX > 50) index = Math.max(index - 1, 0);
+    updateSlider();
+});
+
+function updateSlider() {
+    slides.style.transform = `translateX(-${index * 100}%)`;
+    dots.forEach((d, i) => d.classList.toggle("active", i === index));
+}
+
+/* NO button escape */
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    btn.style.top = Math.random() * (window.innerHeight - 120) + "px";
+}
+
+/* YES CLICK — ROMANTIC MESSAGE */
+function yesClicked() {
+    if (navigator.vibrate) navigator.vibrate([200,100,200,100,400]);
+    document.getElementById("music").play();
+
+    for (let i = 0; i < 80; i++) {
+        let c = document.createElement("div");
+        c.className = "confetti";
+        c.innerHTML = ["❤️","💖","💘","💞","💕"][Math.floor(Math.random()*5)];
+        c.style.left = Math.random() * window.innerWidth + "px";
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 3500);
+    }
+
+    document.getElementById("main").innerHTML = `
+        <h1>Malavika ❤️</h1>
+
+        <p>
+        It’s been <b>7 unforgettable years</b> since our journey began.  
+        Seven years of love, laughter, tears, silence, madness, and magic.
+        </p>
+
+        <p>
+        We fought.  
+        We misunderstood each other.  
+        We said things we didn’t mean and stayed quiet when we should’ve spoken.
+        </p>
+
+        <p>
+        But through every argument and every patch-up,  
+        through every storm and every calm…  
+        <b>we never stopped choosing each other.</b>
+        </p>
+
+        <p>
+        You stayed when it was hard.  
+        You loved me when I was difficult.  
+        You believed in us even when things felt heavy.
+        </p>
+
+        <p>
+        Loving you hasn’t always been easy,  
+        but it has always been real, deep, and worth it.
+        </p>
+
+        <p>
+        Today isn’t just about Valentine’s Day.  
+        It’s about everything we’ve survived,  
+        everything we’ve shared,  
+        and everything that’s still waiting for us.
+        </p>
+
+        <p><b>I choose you. Always.</b> 💕</p>
+
+        <div style="font-size:42px;">💞💞💞</div>
+
+        <div class="signature">
+            Forever yours,<br>
+            <b>YADHUN RAVARAM KANDI ❤️</b>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
